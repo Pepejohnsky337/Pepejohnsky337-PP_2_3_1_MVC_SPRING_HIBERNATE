@@ -10,7 +10,6 @@ import web.service.UserService;
 
 import javax.validation.Valid;
 import java.util.List;
-import java.util.Optional;
 
 @Controller
 @RequestMapping("/users")
@@ -47,10 +46,10 @@ public class UserController {
 
     @GetMapping("/edit")
     public String editUserForm(@RequestParam("id") Long id, Model model) {
-        Optional<User> foundUser = userService.findById(id);
+        User foundUser = userService.findById(id);
 
-        if (foundUser.isPresent()) {
-            model.addAttribute("user", foundUser.get());
+        if (foundUser != null) {
+            model.addAttribute("user", foundUser);
             return "edituser";
         } else {
             model.addAttribute("errorMessage", "Пользователь с таким ID не найден");
